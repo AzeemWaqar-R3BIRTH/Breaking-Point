@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-void-black: #09090b;
+  --color-charcoal-steel: #141418;
+  --color-crimson: #dc2626;
+  --color-crimson-bright: #ef4444;
+  --color-blood-deep: #991b1b;
+  --color-pure-white: #ffffff;
+  --color-ash-white: #f4f4f6;
+  --color-fracture-tint: #fef2f2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #09090b;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.editorial-border-b {
+  border-bottom: 2px solid #09090b;
+}
+
+.editorial-border {
+  border: 1.5px solid #09090b;
+}
+
+.brutal-shadow-black {
+  box-shadow: 5px 5px 0 #09090b;
+}
+
+.brutal-shadow-red {
+  box-shadow: 5px 5px 0 #dc2626;
+}
+
+.hazard-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #dc2626,
+    #dc2626 10px,
+    #09090b 10px,
+    #09090b 20px
+  );
+}
+
+.hazard-stripe-light {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(220, 38, 38, 0.14),
+    rgba(220, 38, 38, 0.14) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+.leak-surface {
+  background-color: #fef2f2;
+  border: 1.5px solid #dc2626;
+  box-shadow: 4px 4px 0 #09090b;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active input,
+  body.custom-cursor-active select,
+  body.custom-cursor-active textarea {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
