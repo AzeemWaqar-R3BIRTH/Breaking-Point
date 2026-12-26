@@ -85,13 +85,6 @@ export interface DeliverableLineItem {
   deliverableDetail: string;
 }
 
-export interface AddonItem {
-  number: string;
-  title: string;
-  summary: string;
-  pricingNote: string;
-}
-
 export const AGENCY_INFO: AgencyInfo = {
   name: 'Rex Media',
   tagline: 'Strategy. Creativity. Digital Growth.',
@@ -134,9 +127,9 @@ export const CHAPTER_NAV: ChapterNavItem[] = [
   { id: 'chapter-02', number: '02', shortLabel: 'Audit', fullTitle: 'Chapter 02 · Brand Audit & The Revenue Leak' },
   { id: 'chapter-03', number: '03', shortLabel: 'Rivals', fullTitle: 'Chapter 03 · The Competitive Landscape' },
   { id: 'chapter-04', number: '04', shortLabel: 'System', fullTitle: 'Chapter 04 · Core Growth Architecture' },
-  { id: 'chapter-05', number: '05', shortLabel: 'Search', fullTitle: 'Chapter 05 · Search, Reviews & Conversion' },
+  { id: 'chapter-05', number: '05', shortLabel: 'Maps & Brand', fullTitle: 'Chapter 05 · Local Maps, Reviews & Strategy' },
   { id: 'chapter-06', number: '06', shortLabel: 'Content', fullTitle: 'Chapter 06 · Buzz, Creators & Loyalty' },
-  { id: 'chapter-07', number: '07', shortLabel: 'Roadmap', fullTitle: 'Chapter 07 · 12 Month Roadmap & KPIs' },
+  { id: 'chapter-07', number: '07', shortLabel: 'Roadmap', fullTitle: 'Chapter 07 · Growth Roadmap & KPIs' },
   { id: 'chapter-08', number: '08', shortLabel: 'Investment', fullTitle: 'Chapter 08 · Investment & Order Growth' },
 ];
 
@@ -190,9 +183,9 @@ export const CHAPTER_01_COPY = {
     },
     {
       number: '04',
-      title: 'Search & Map Visibility Surrendered',
+      title: 'Map Visibility & Profile Handoffs Lost',
       detail:
-        'When residents search Rage room Karachi or Things to do in Karachi, incomplete digital signals hand high intent traffic to competing entertainment spots.',
+        'When local prospects check DHA Phase 8 maps or inspect @breakingpointkhi, incomplete social proof and unguided inquiry steps hand warm bookings to rivals.',
     },
   ],
   immediateGains: [
@@ -218,7 +211,7 @@ export const CHAPTER_01_COPY = {
       number: '04',
       title: 'Structured Inquiries & Measurable Tracking',
       detail:
-        'Connect Google Business Profile, SEO, AIO, GEO, website pathways, and Phase 3 Karachi paid campaigns directly to WhatsApp and booking inquiries.',
+        'Connect Google Business Profile map signals, founder branding, creator collaborations, and Karachi paid campaigns directly to WhatsApp booking inquiries.',
     },
   ],
 };
@@ -267,9 +260,9 @@ export const CHAPTER_02_AUDIT = {
         'Without a signature intellectual series like The Science of Rage, audiences view a rage room as a one time stunt rather than an iconic culture brand.',
     },
     {
-      title: 'Unoptimised Search, Maps & Booking Funnel',
+      title: 'Unoptimised Maps, Proof & Booking Funnel',
       detail:
-        'Absent Google Business Profile signals, local SEO, AIO, GEO structure, and Karachi retargeting campaigns leak warm prospects before they message 03200809881.',
+        'Absent Google Business Profile freshness, inconsistent guest review momentum, and unguided social to WhatsApp retargeting leak warm prospects before they message 03200809881.',
     },
   ],
   marketingObjectives: [
@@ -279,8 +272,8 @@ export const CHAPTER_02_AUDIT = {
     'Increase non follower organic reach and meaningful engagement.',
     'Produce highly shareable Karachi relatable reels and cultural memes.',
     'Differentiate via The Science of Rage with responsible non clinical framing.',
-    'Improve Google Search and Google Maps rankings across Karachi intent queries.',
-    'Strengthen website discoverability, package clarity, and booking pathways.',
+    'Strengthen Google Business Profile completeness and authentic guest review velocity.',
+    'Clarify room packages, safety highlights, and direct WhatsApp booking flows.',
     'Generate qualified WhatsApp inquiries and group booking leads via paid ads.',
     'Partner with Karachi lifestyle, comedy, university, and corporate creators.',
     'Unlock recurring corporate team building, birthday, and special event bookings.',
@@ -296,7 +289,7 @@ export const CHAPTER_03_COMPETITORS: CompetitorItem[] = [
     name: 'Trampoline & Indoor Adventure Parks (Clifton & DHA)',
     positioning: 'High energy family and teen group activity venues across Clifton and DHA corridors.',
     whyTheyStealClients:
-      'High posting frequency, familiar group packages, and strong Google Maps search presence for Things to do in Karachi.',
+      'High posting frequency, familiar group packages, and active local Google Maps review momentum across Clifton and DHA.',
     counterStrategy:
       'Own the 18 to 35 urban stress relief and adrenaline niche with cinematic slow motion reels, relatable office humor, and birthday group packages.',
   },
@@ -305,7 +298,7 @@ export const CHAPTER_03_COMPETITORS: CompetitorItem[] = [
     name: 'Escape Rooms & Mystery Quest Venues (Karachi)',
     positioning: 'Structured team puzzle experiences marketed heavily to university squads and corporate HR.',
     whyTheyStealClients:
-      'Clear corporate team building landing copy, strong review volume, and organised group booking messaging.',
+      'Clear corporate team building framing, strong review volume, and organised group booking messaging.',
     counterStrategy:
       'Position Breaking Point Corporate Sessions as the unmatched high energy team release with LinkedIn outreach, creator challenges, and direct WhatsApp booking.',
   },
@@ -332,9 +325,9 @@ export const CHAPTER_03_COMPETITORS: CompetitorItem[] = [
     name: 'VR Arcades & Indoor Gaming Lounges (DHA & Clifton)',
     positioning: 'Accessible climate controlled hangouts popular for casual evenings and couples dates.',
     whyTheyStealClients:
-      'High convenience and low friction Google search discovery near DHA dining clusters.',
+      'High convenience and strong weekend discovery among young crowds dining near DHA and Clifton.',
     counterStrategy:
-      'Capture tactile physical satisfaction that screens cannot replicate, backed by Write It Before You Break It UGC and local Maps SEO.',
+      'Capture tactile physical satisfaction that screens cannot replicate, backed by Write It Before You Break It UGC and active Google Business Profile updates.',
   },
 ];
 
@@ -399,7 +392,7 @@ export const ORBITAL_SERVICES: OrbitalServiceItem[] = [
     id: 'ugc-reputation',
     number: '05',
     title: 'Customer UGC & Brand Reputation',
-    classification: 'Trust & Search · Social Proof',
+    classification: 'Trust & Maps · Social Proof',
     category: 'trust',
     problemSolved:
       'Turns private guest excitement inside the room into public proof that persuades sceptical first time visitors.',
@@ -413,43 +406,43 @@ export const ORBITAL_SERVICES: OrbitalServiceItem[] = [
     id: 'performance-ads',
     number: '06',
     title: 'Karachi Performance Marketing',
-    classification: 'Conversion & Tracking · Months 5 to 12',
+    classification: 'Conversion & Strategy · Paid Scaling',
     category: 'conversion',
     problemSolved:
       'Converts organic views and profile curiosity into direct WhatsApp inquiries, birthday bookings, and corporate events.',
     execution:
-      'Selective Karachi only Meta and social campaigns starting Month 5 covering awareness, video views, engagement, website traffic, WhatsApp inquiries, and retargeting.',
+      'Selective Karachi only Meta and social campaigns activated upon client approval covering awareness, video views, engagement, WhatsApp inquiries, and retargeting.',
     commercialOutcome:
       'Measures real cost per inquiry and cost per confirmed booking where tracking is available so ad spend works commercially.',
-    cadenceLabel: 'Months 5 to 12 Targeted Paid Activation',
+    cadenceLabel: 'Targeted Paid Activation & Retargeting',
   },
   {
-    id: 'local-seo-aio-geo',
+    id: 'maps-reputation',
     number: '07',
-    title: 'Google Maps, SEO, AIO & GEO',
-    classification: 'Trust & Search · Local Discovery',
+    title: 'Google Business Profile & Maps Presence',
+    classification: 'Trust & Maps · Local Discovery',
     category: 'trust',
     problemSolved:
-      'Captures high intent Karachi searchers typing Rage room Karachi or Things to do in Karachi on Google and AI engines.',
+      'Eliminates stale map pin details and low review density when Karachi residents check DHA Phase 8 directions or nearby leisure spots.',
     execution:
-      'Google Business Profile audit, DHA Phase 8 map details, Karachi keyword strategy, technical and on page SEO, structured FAQ content for AIO, and GEO entity consistency.',
+      'Google Business Profile completeness, verified DHA Phase 8 hours and contact sync, authentic venue photography updates, and systematic post session review velocity.',
     commercialOutcome:
-      'Positions Breaking Point cleanly across Google Maps, organic search results, and AI discovery tools across Karachi.',
-    cadenceLabel: 'Maps + Technical SEO + AI Discovery',
+      'Builds instant map pin trust so nearby friend groups, couples, and corporate organisers tap directions or call 03200809881 with confidence.',
+    cadenceLabel: 'Maps Pin Care + Review Velocity',
   },
   {
-    id: 'website-consultancy',
+    id: 'consultancy-branding',
     number: '08',
-    title: 'Website Care, Business & Personal Branding',
-    classification: 'Conversion & Tracking · Strategic Advisory',
+    title: 'Business Consultancy & Personal Branding',
+    classification: 'Conversion & Strategy · Executive Advisory',
     category: 'conversion',
     problemSolved:
-      'Aligns website booking flows, package framing, and founder authority with Breaking Point commercial targets.',
+      'Aligns room package framing, WhatsApp inquiry conversion, and founder authority directly with Breaking Point commercial goals.',
     execution:
-      'Ongoing website package and image updates, mobile CRO improvements, Karachi business consultancy, plus Founder Personal Branding Consultancy and LinkedIn positioning.',
+      'Ongoing Karachi market and pricing package consultancy, corporate and birthday funnel strategy, WhatsApp DM response scripts, plus Founder Personal Branding Consultancy.',
     commercialOutcome:
-      'Eliminates booking friction on site while strengthening founder credibility for corporate partnerships and PR.',
-    cadenceLabel: 'CRO Maintenance + Executive Advisory',
+      'Removes booking friction inside DMs and WhatsApp while building founder credibility for corporate partnerships and PR.',
+    cadenceLabel: 'Commercial Strategy + Founder Advisory',
   },
 ];
 
@@ -521,12 +514,12 @@ export const STRATEGY_PILLARS: StrategyPillar[] = [
     title: 'Performance Marketing',
     purpose: 'Convert awareness and interest into Karachi WhatsApp inquiries and bookings.',
     summary:
-      'Months 1 to 4 build organic authority and proven creative winners. Starting Month 5, targeted Karachi paid campaigns convert warm and lookalike audiences into measurable bookings.',
+      'Organic content validates winning hooks and builds local affinity first, then targeted Karachi paid campaigns convert warm and lookalike audiences into measurable WhatsApp bookings.',
     items: [
-      'Karachi only geo and interest targeting',
+      'Karachi only location and interest targeting',
       'Brand awareness and video view funnels',
       'Audience engagement and retargeting',
-      'Website traffic and WhatsApp inquiry ads',
+      'Direct WhatsApp inquiry and DM ads',
       'Direct booking focused campaigns',
       'Seasonal Karachi promotions',
       'Birthday and group celebration packages',
@@ -539,73 +532,69 @@ export const STRATEGY_PILLARS: StrategyPillar[] = [
 export const CHAPTER_05_PILLARS = [
   {
     number: '01',
-    title: 'Google Business Profile & Karachi Local Search',
+    title: 'Google Business Profile & Guest Reviews',
     summary:
-      'Capture high intent Karachi residents actively searching for unique group outings, stress release, and weekend activities around DHA Phase 8 and Clifton.',
+      'Maintain a complete, active DHA Phase 8 pin with authentic venue photography and post session review momentum so nearby Karachi prospects choose Breaking Point immediately.',
     searchIntents: [
-      'Rage room Karachi',
-      'Things to do in Karachi',
-      'Unique experiences in Karachi',
-      'Group activities in Karachi',
-      'Couples activities in Karachi',
-      'Birthday activities in Karachi',
-      'Corporate team building activities in Karachi',
-      'Fun activities in Karachi',
-      'Indoor entertainment in Karachi',
+      'Verified DHA Phase 8 map pin & hours',
+      'Direct 03200809881 reservation call action',
+      'Post session WhatsApp review prompts',
+      'Frequent room & gear photo updates',
+      'Package & safety highlights on profile',
+      'Group & corporate outing credibility',
     ],
     scope: [
-      'Full Google Business Profile audit and category optimisation',
-      'Verified DHA Phase 8 address, hours, phone, and website links',
-      'Structured experience and package descriptions',
-      'Professional venue photography and regular Business updates',
+      'Complete Google Business Profile audit and category optimisation',
+      'Accurate DHA Phase 8 address, hours, and phone link alignment',
+      'Professional venue photography and regular profile updates',
       'Customer review generation strategy and feedback guidance',
-      'Tracking direction requests, calls, and website clicks',
+      'Tracking direction taps and phone call actions',
     ],
-    note: 'Google rankings depend on relevance, distance, prominence, reviews, and Google systems. No specific ranking placement is guaranteed.',
+    note: 'Maps visibility and prominence reflect location proximity, guest activity, and review consistency without artificial promises.',
   },
   {
     number: '02',
-    title: 'Technical SEO, AIO & Generative Engine Optimisation',
+    title: 'WhatsApp Booking Funnel & Offer Architecture',
     summary:
-      'Structure Breaking Point Karachi web architecture so both classic search engines and modern AI assistants accurately understand, index, and surface your packages.',
+      'Eliminate inquiry drop off inside Instagram and WhatsApp DMs with clear highlight structures, birthday and couples tiers, and rapid slot confirmation scripts.',
     searchIntents: [
-      'Karachi local keyword strategy',
-      'On page and technical SEO audit',
-      'Metadata and heading hierarchy',
-      'Internal linking and image speed',
-      'AI driven FAQ & entity clarity (AIO)',
-      'Consistent brand entity citations (GEO)',
+      'Highlight package menu architecture',
+      'Direct WhatsApp booking click flows',
+      'Birthday & squad group bundles',
+      'Corporate HR team release packages',
+      'Peak vs off peak slot packaging',
+      'Rapid inquiry response templates',
     ],
     scope: [
-      'Karachi search intent analysis and location specific page guidance',
-      'Clear, structured service and package descriptions for AI parsers',
-      'Consistent brand terminology and Karachi address references',
-      'Frequently asked questions addressing safety, age, and booking steps',
-      'Organic visibility monitoring and iterative refinement',
+      'Organising Instagram highlights around Packages, Safety, Location, and Group Bookings',
+      'Clarifying add on smash item tiers to increase average ticket size',
+      'Structured WhatsApp welcome prompts and slot confirmation flows',
+      'Retargeting video viewers straight into WhatsApp inquiry conversations',
+      'Monthly review of inquiry volume and response speed',
     ],
-    note: 'AIO and GEO strengthen information clarity and accessibility across emerging AI discovery surfaces without guaranteeing citations or placements.',
+    note: 'Operational booking capacity, slot pricing, and guest service response times remain managed by Breaking Point Karachi.',
   },
   {
     number: '03',
-    title: 'Website Care, Business Strategy & Founder Personal Branding',
+    title: 'Commercial Strategy & Founder Personal Branding',
     summary:
-      'Keep your site fast, mobile ready, and conversion focused while equipping founders and venue representatives with executive positioning inside Karachi business circles.',
+      'Equip founders and venue leadership with executive positioning across Karachi business circles while continuously refining offer positioning and growth priorities.',
     searchIntents: [
-      'Package presentation clarity',
-      'Mobile booking & WhatsApp CRO',
-      'Birthday & corporate funnel design',
+      'Karachi audience segmentation',
       'LinkedIn founder positioning',
       'Thought leadership storytelling',
+      'Corporate HR partnership outreach',
+      'Seasonal Karachi calendar planning',
       'Commercial package consultancy',
     ],
     scope: [
-      'Updating experience details, packages, and media within agreed maintenance',
-      'Mobile usability recommendations and booking pathway friction removal',
-      'Karachi market segmentation and seasonal campaign planning',
+      'Monthly Karachi commercial strategy and campaign advisory',
+      'Corporate team building and campus activation planning',
       'Personal Branding Consultancy for founders and brand representatives included in scope',
       'LinkedIn profile optimisation and executive narrative alignment',
+      'Consistent brand voice across B2C social feeds and B2B outreach',
     ],
-    note: 'Major website redesigns, new complex software builds, hosting, domains, dedicated personal shoots, and separate personal account management require separate scope approval.',
+    note: 'Dedicated individual studio production shoots and separately managed personal executive accounts require separate scope agreement.',
   },
 ];
 
@@ -677,7 +666,7 @@ export const CHAPTER_06_PILLARS = {
       stage: '03',
       name: 'Visit or Enquire',
       metricFocus: 'WhatsApp Messages, Calls & Map Clicks',
-      detail: 'Google Maps, website packages, and Karachi retargeting drive direct inquiries to 03200809881.',
+      detail: 'Google Maps directions, highlight package menus, and Karachi retargeting drive direct inquiries to 03200809881.',
     },
     {
       stage: '04',
@@ -691,11 +680,11 @@ export const CHAPTER_06_PILLARS = {
 export const ROADMAP_PHASES: RoadmapPhase[] = [
   {
     phase: 'Phase 01',
-    months: 'Months 1 to 2',
+    months: 'Foundation Sprint',
     title: 'Brand Foundation',
     objective: 'Establish the marketing foundation and create a consistent digital identity for Breaking Point Karachi.',
     focusItems: [
-      'Initial brand, website, and Google Business Profile audit',
+      'Initial brand, social, and Google Business Profile audit',
       'Karachi market, competitor, and audience research',
       'Four pillar content strategy and identity alignment',
       'Social profile and highlight architecture optimisation',
@@ -704,41 +693,41 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
   },
   {
     phase: 'Phase 02',
-    months: 'Months 3 to 4',
-    title: 'Organic Growth & Brand Differentiation',
-    objective: 'Strengthen organic visibility, audience familiarity, and differentiation before paid ad activation.',
+    months: 'Content & Authority',
+    title: 'Organic Growth & Differentiation',
+    objective: 'Strengthen organic visibility, audience familiarity, and differentiation before scaling paid activation.',
     focusItems: [
       'Consistent entertainment and relatable Karachi reels',
       'Launch of The Science of Rage educational series',
       'Customer UGC and Write It Before You Break It pilots',
-      'Karachi based organic collaborations and local SEO rollout',
+      'Karachi based creator collaborations and review workflows',
       'Engagement analysis and pre ad creative validation',
     ],
   },
   {
     phase: 'Phase 03',
-    months: 'Months 5 to 8',
-    title: 'Performance Marketing & Customer Acquisition',
+    months: 'Paid Activation',
+    title: 'Performance Marketing & Acquisition',
     objective: 'Use proven content and audience insights to drive measurable Karachi inquiries and bookings.',
     focusItems: [
       'Selective paid ad activation in Karachi upon client approval',
       'Awareness, video view, and engagement funnel layers',
       'WhatsApp inquiry, birthday, and booking focused campaigns',
-      'Retargeting warm video viewers and site visitors',
+      'Retargeting warm video viewers and social engagers',
       'Influencer campaigns and cost per inquiry tracking',
     ],
   },
   {
     phase: 'Phase 04',
-    months: 'Months 9 to 12',
-    title: 'Optimisation & Long Term Development',
+    months: 'Compounding Phase',
+    title: 'Optimisation & Category Leadership',
     objective: 'Improve acquisition efficiency and cement Breaking Point Karachi as a lasting city staple.',
     focusItems: [
       'Audience segmentation and seasonal Karachi promotions',
       'Dedicated corporate and group team building campaigns',
       'Expanded cross platform distribution and reputation growth',
-      'Local SEO, AIO, GEO, and website conversion tuning',
-      'Annual performance review and Year 2 scaling blueprint',
+      'Ongoing Google Business Profile and WhatsApp funnel tuning',
+      'Continuous KPI benchmarking and scaling advisory',
     ],
   },
 ];
@@ -761,14 +750,14 @@ export const KPI_LIST: string[] = [
   'Organic shares and saves',
   'Meaningful comment engagement',
   'Instagram and social profile visits',
-  'Website traffic and session depth',
+  'Profile bio & DM link actions',
   'WhatsApp inquiries initiated',
   'Qualified group and corporate leads',
   'Confirmed bookings where trackable',
   'Cost per inquiry across ad sets',
   'Cost per booking where measurable',
   'Google Business Profile calls and directions',
-  'Karachi local search visibility',
+  'Guest review volume and rating',
   'Overall campaign efficiency',
 ];
 
@@ -782,8 +771,8 @@ export const ACCOUNTABILITY_PILLARS = [
   {
     number: '02',
     title: 'Discovery',
-    metrics: 'Google Maps Actions · Karachi SEO · AIO & GEO',
-    detail: 'Measures calls, direction taps to DHA Phase 8, and search visibility when Karachi residents actively look for experiences.',
+    metrics: 'Google Maps Actions · Profile Visits · Local Reach',
+    detail: 'Measures direction taps to DHA Phase 8, profile actions, and non follower discovery when Karachi residents explore weekend plans.',
   },
   {
     number: '03',
@@ -795,18 +784,14 @@ export const ACCOUNTABILITY_PILLARS = [
 
 export const PERFORMANCE_DISCLAIMER = {
   headline: 'Marketing is a strategic investment, not a fixed result guarantee.',
-  body: 'Rex Media commits to delivering every agreed production deliverable, strategy, campaign execution, optimisation cycle, and transparent report to the highest professional standard. However, digital marketing outcomes depend on social platform algorithms, ad auction dynamics, audience behaviour, market competition, creative response, seasonality, pricing and promotional offers, customer service response times, slot availability, operational capacity, website speed, and search engine systems. No specific number of followers, views, leads, bookings, search rankings, or revenue is guaranteed. Growth figures shown in this proposal are aspirational planning benchmarks only.',
+  body: 'Rex Media commits to delivering every agreed production deliverable, strategy, campaign execution, optimisation cycle, and transparent report to the highest professional standard. However, digital marketing outcomes depend on social platform algorithms, ad auction dynamics, audience behaviour, market competition, creative response, seasonality, pricing and promotional offers, customer service response times, slot availability, and operational capacity. No specific number of followers, views, leads, bookings, or revenue is guaranteed. Growth figures shown in this proposal are aspirational planning benchmarks only.',
 };
 
 export const COMMERCIAL_INVESTMENT = {
-  monthlyFeeFormatted: 'PKR 350,000',
-  monthlyFeeNumeric: 350000,
-  contractDuration: '12 Months',
-  annualFeeFormatted: 'PKR 4,200,000',
-  annualFeeNumeric: 4200000,
-  paymentTerms: 'Monthly payments in advance',
+  monthlyFeeFormatted: 'PKR 280,000',
+  monthlyFeeNumeric: 280000,
   adBudgetRangeFormatted: 'PKR 80,000 to 150,000',
-  adBudgetNote: 'Separate from agency fee · Activated selectively during Months 5 to 12 upon client approval',
+  adBudgetNote: 'Separate from agency fee · Activated selectively upon client approval once organic creative winners are validated',
   adBudgetExampleTotal: 'PKR 80,000',
   adBudgetSplit: [
     { label: 'Awareness & Video Views (50%)', amount: 'PKR 40,000' },
@@ -846,24 +831,24 @@ export const CHAPTER_08_DELIVERABLES: DeliverableLineItem[] = [
   },
   {
     number: '05',
+    title: 'Customer UGC & Reputation Workflow',
+    scopeSummary: 'Write It Before You Break It · Testimonials · Review Velocity',
+    deliverableDetail:
+      'Consent led guest reaction prompts, post session review guidance, peer referral concepts, and authentic customer story distribution.',
+  },
+  {
+    number: '06',
     title: 'Karachi Performance Marketing Management',
-    scopeSummary: 'Months 5 to 12 Paid Activation · Karachi Only Targeting',
+    scopeSummary: 'Selective Paid Activation · Karachi Only Targeting',
     deliverableDetail:
       'Campaign setup, retargeting, birthday and corporate lead ads, and cost per inquiry reporting. Platform ad spend funded separately by client.',
   },
   {
-    number: '06',
-    title: 'Google Business Profile, SEO, AIO & GEO',
-    scopeSummary: 'Local Maps Visibility · Technical SEO · AI Discovery Clarity',
-    deliverableDetail:
-      'DHA Phase 8 Maps optimisation, review strategy, Karachi keyword research, on page and metadata tuning, structured FAQs, and entity consistency.',
-  },
-  {
     number: '07',
-    title: 'Website Maintenance & Conversion Optimisation',
-    scopeSummary: 'Package Updates · Mobile UX · Booking Pathway Review',
+    title: 'Google Business Profile & WhatsApp Booking Funnel',
+    scopeSummary: 'DHA Phase 8 Maps Pin · Package Highlights · Inquiry Flow',
     deliverableDetail:
-      'Routine updates to packages and imagery, contact and WhatsApp journey optimisation, and performance checks within agreed maintenance scope.',
+      'Maintaining verified Google Maps listing accuracy, photo updates, social package highlight architecture, and direct WhatsApp booking conversion flows.',
   },
   {
     number: '08',
@@ -878,48 +863,23 @@ export const EXCLUSIONS_LIST: string[] = [
   'Meta, Google, TikTok, or other paid advertising platform spend',
   'Influencer and creator fees, talent charges, and external production costs',
   'Complimentary or gifted rage room customer experiences',
-  'Website hosting, domain renewals, and paid third party software subscriptions',
-  'Major website redesign, redevelopment, or custom software functionality',
   'Dedicated individual personal branding shoots outside monthly brand shoots',
   'Additional individual content shoots or separately managed personal accounts',
 ];
 
-export const OPTIONAL_ADDONS: AddonItem[] = [
-  {
-    number: '01',
-    title: 'Complete Website Redesign & Custom Booking Engine',
-    summary: 'Full architectural rebuild with custom slot reservation flows beyond standard website maintenance.',
-    pricingNote: 'Custom quotation required',
-  },
-  {
-    number: '02',
-    title: 'Dedicated Founder Production & Personal Account Management',
-    summary: 'Standalone studio shoot days and daily management of individual executive social handles.',
-    pricingNote: 'Custom quotation required',
-  },
-  {
-    number: '03',
-    title: 'Large Scale Creator Takeovers & Special Event Coverage',
-    summary: 'Multi crew coverage for major Karachi tournaments, pop ups, or large corporate takeovers.',
-    pricingNote: 'Custom quotation required',
-  },
-];
-
 export const CLIENT_RESPONSIBILITIES: string[] = [
-  'Provide timely access to social accounts, ad managers, Google Business Profile, website, and venue schedules.',
+  'Provide timely access to social accounts, ad managers, Google Business Profile, and venue schedules.',
   'Confirm accuracy of all package pricing, operating hours, safety rules, and slot availability supplied to Rex Media.',
   'Review and approve monthly content calendars, shoots, and paid campaign launches promptly so schedules stay on track.',
   'Approve any third party creator fees, gifted bookings, or paid media budgets prior to activation.',
 ];
 
 export const ENGAGEMENT_TERMS: string[] = [
-  'Proposed engagement duration is 12 Months.',
-  'Monthly professional service fee is PKR 350,000, payable monthly in advance.',
-  'Total annual professional service fee across 12 Months is PKR 4,200,000.',
+  'Monthly professional service fee is PKR 280,000.',
   'Advertising platform expenditure is separate from the Rex Media agency fee.',
-  'Months 1 to 4 focus primarily on organic brand foundation and differentiation.',
-  'Months 5 to 12 form the planned performance marketing phase, activated selectively upon client approval.',
-  'Organic content production (10 to 12 original reels plus supporting statics and carousels) and social management continue across all 12 Months.',
+  'Opening phases focus primarily on organic brand foundation, production, and creative differentiation.',
+  'Paid performance marketing campaigns activate selectively upon client approval.',
+  'Organic content production (10 to 12 original reels plus supporting statics and carousels) and social media management continue every active month.',
   'Deliverables outside the agreed scope require separate written discussion and approval.',
   'Publishing schedules and campaign timelines depend on timely client approvals, venue access, and operational readiness.',
   'Third party expenses are excluded unless expressly approved in writing.',
@@ -929,5 +889,5 @@ export const ENGAGEMENT_TERMS: string[] = [
 
 export const CLOSING_STATEMENT = {
   headline: "Let's Build a Brand People Don't Just Notice. They Remember.",
-  body: 'Breaking Point Karachi already delivers an unforgettable physical release in DHA Phase 8. Our 12 Month partnership translates that raw energy into unmistakable digital identity, shareable Karachi culture, educational authority, and measurable booking demand.',
+  body: 'Breaking Point Karachi already delivers an unforgettable physical release in DHA Phase 8. Our growth partnership translates that raw energy into unmistakable digital identity, shareable Karachi culture, educational authority, and measurable booking demand.',
 };

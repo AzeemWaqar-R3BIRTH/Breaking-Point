@@ -22,8 +22,8 @@ export const STAGE_2D_HEIGHT = 520;
 export const ORBITAL_FILTER_PRESETS: Array<{ id: OrbitalFilterPreset; label: string }> = [
   { id: 'all', label: 'All 8 Services' },
   { id: 'demand', label: 'Demand & Content' },
-  { id: 'trust', label: 'Trust & Search' },
-  { id: 'conversion', label: 'Conversion & Tracking' },
+  { id: 'trust', label: 'Trust & Maps' },
+  { id: 'conversion', label: 'Conversion & Strategy' },
 ];
 
 const SERVICE_GROUP_MAP: Record<string, Exclude<OrbitalFilterPreset, 'all'>> = {
@@ -32,9 +32,9 @@ const SERVICE_GROUP_MAP: Record<string, Exclude<OrbitalFilterPreset, 'all'>> = {
   'social-management': 'demand',
   'influencer-collabs': 'demand',
   'ugc-reputation': 'trust',
-  'local-seo-aio-geo': 'trust',
+  'maps-reputation': 'trust',
   'performance-ads': 'conversion',
-  'website-consultancy': 'conversion',
+  'consultancy-branding': 'conversion',
 };
 
 export const ORBITAL_SERVICE_IDS = [
@@ -44,8 +44,8 @@ export const ORBITAL_SERVICE_IDS = [
   'influencer-collabs',
   'ugc-reputation',
   'performance-ads',
-  'local-seo-aio-geo',
-  'website-consultancy',
+  'maps-reputation',
+  'consultancy-branding',
 ] as const;
 
 export const ORBITAL_CONDUIT_LINKS: OrbitalConduitLink[] = [
@@ -54,11 +54,11 @@ export const ORBITAL_CONDUIT_LINKS: OrbitalConduitLink[] = [
   { fromId: 'social-management', toId: 'influencer-collabs' },
   { fromId: 'influencer-collabs', toId: 'ugc-reputation' },
   { fromId: 'ugc-reputation', toId: 'performance-ads' },
-  { fromId: 'performance-ads', toId: 'local-seo-aio-geo' },
-  { fromId: 'local-seo-aio-geo', toId: 'website-consultancy' },
-  { fromId: 'website-consultancy', toId: 'content-production' },
+  { fromId: 'performance-ads', toId: 'maps-reputation' },
+  { fromId: 'maps-reputation', toId: 'consultancy-branding' },
+  { fromId: 'consultancy-branding', toId: 'content-production' },
   { fromId: 'content-production', toId: 'performance-ads' },
-  { fromId: 'local-seo-aio-geo', toId: 'ugc-reputation' },
+  { fromId: 'maps-reputation', toId: 'ugc-reputation' },
 ];
 
 export function buildOrbitalStations2DLayout(spreadFactor = 0.22): OrbitalStationLayout[] {

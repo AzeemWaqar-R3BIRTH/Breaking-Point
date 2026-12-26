@@ -324,7 +324,7 @@ export const IntroPortal3D: React.FC<IntroPortal3DProps> = ({
               {CLIENT_PROFILE.brandName}
             </p>
             <p className="hidden truncate text-[11px] font-medium text-white/80 sm:block">
-              12 Month Commercial Growth Proposal
+              Commercial Growth Proposal
             </p>
           </div>
         </div>

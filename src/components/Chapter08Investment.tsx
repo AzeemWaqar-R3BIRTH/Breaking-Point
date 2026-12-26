@@ -10,7 +10,6 @@ import {
   ENGAGEMENT_TERMS,
   EXCLUSIONS_LIST,
   FOUR_PILLAR_PHILOSOPHY,
-  OPTIONAL_ADDONS,
 } from '../data/proposalData';
 import { downloadProposalPdfSync } from '../utils/pdfGenerator';
 
@@ -35,7 +34,7 @@ export const Chapter08Investment: React.FC<Chapter08InvestmentProps> = ({
           </p>
         </div>
         <h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold uppercase leading-[1.06] text-[#09090B] md:text-5xl">
-          Transparent 12 Month Commercial Retainer for {CLIENT_PROFILE.brandName}.
+          Transparent Monthly Retainer for {CLIENT_PROFILE.brandName}.
         </h2>
 
         {/* Void Black #09090B Confirmed Retainer Banner */}
@@ -47,41 +46,27 @@ export const Chapter08Investment: React.FC<Chapter08InvestmentProps> = ({
           <div className="hazard-stripe h-1.5 w-full" aria-hidden="true" />
           <div className="p-6 md:p-10">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#EF4444]">
-              Confirmed Commercial Retainer
+              Confirmed Monthly Retainer
             </p>
 
-            <div className="mt-5 grid gap-6 border-b border-white/20 pb-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-5 flex flex-wrap items-baseline justify-between gap-6 border-b border-white/20 pb-6">
               <div>
                 <p className="text-xs text-white/75">Monthly Professional Service Fee</p>
-                <p className="mt-1 font-mono-tabular text-3xl font-bold text-[#EF4444]">
+                <p className="mt-1 font-mono-tabular text-4xl font-bold text-[#EF4444] md:text-5xl">
                   {COMMERCIAL_INVESTMENT.monthlyFeeFormatted}
                 </p>
               </div>
 
-              <div>
-                <p className="text-xs text-white/75">Contract Duration</p>
-                <p className="mt-1 font-mono-tabular text-2xl font-bold text-white">
-                  {COMMERCIAL_INVESTMENT.contractDuration}
-                </p>
-              </div>
-
-              <div>
-                <p className="text-xs text-white/75">Total Annual Professional Service Fee</p>
-                <p className="mt-1 font-mono-tabular text-2xl font-bold text-white">
-                  {COMMERCIAL_INVESTMENT.annualFeeFormatted}
-                </p>
-              </div>
-
-              <div>
-                <p className="text-xs text-white/75">Payment Terms</p>
-                <p className="mt-1 text-base font-bold text-white">
-                  {COMMERCIAL_INVESTMENT.paymentTerms}
+              <div className="max-w-md">
+                <p className="text-xs text-white/75">Monthly Retainer Architecture</p>
+                <p className="mt-1 font-display text-xl font-bold uppercase text-white">
+                  8 Integrated Growth Pillars · Full Production & Performance Management
                 </p>
               </div>
             </div>
 
             <p className="mt-5 text-sm leading-relaxed text-white/85">
-              The monthly agency fee covers full content production (10 to 12 original reels plus supporting carousels and statics), cross platform distribution, social management, influencer coordination, performance marketing management, SEO, AIO, GEO, Google Business Profile management, website maintenance, business consultancy, founder personal branding consultancy, and monthly reporting. Paid ad spend is separate.
+              The monthly agency fee covers full content production (10 to 12 original reels plus supporting carousels and statics), cross platform distribution, social management, influencer coordination, UGC and reputation workflows, Google Business Profile management, performance marketing management, business consultancy, founder personal branding consultancy, and monthly reporting. Paid ad spend is separate.
             </p>
           </div>
         </div>
@@ -94,7 +79,7 @@ export const Chapter08Investment: React.FC<Chapter08InvestmentProps> = ({
                 Included Monthly Deliverables
               </p>
               <h3 className="mt-1 font-display text-2xl font-bold uppercase text-[#09090B] md:text-3xl">
-                Core 12 Month Scope (Items 01 to 08)
+                Core Monthly Scope (Items 01 to 08)
               </h3>
             </div>
             <span className="font-mono-tabular text-xs font-bold text-[#09090B]">
@@ -159,34 +144,19 @@ export const Chapter08Investment: React.FC<Chapter08InvestmentProps> = ({
 
           <article className="rounded-sm border-2 border-[#09090B] bg-white p-6 shadow-[5px_5px_0_#09090B] md:p-7">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DC2626]">
-              Exclusions & Optional Custom Add Ons
+              Scope Boundaries
             </p>
             <h3 className="mt-2 font-display text-2xl font-bold uppercase text-[#09090B]">
               Excluded Third Party Expenses
             </h3>
-            <ul className="mt-3 space-y-1.5 text-xs leading-relaxed text-[#09090B]/85">
+            <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#09090B]/85">
               {EXCLUSIONS_LIST.map((ex) => (
-                <li key={ex} className="flex items-start gap-2">
+                <li key={ex} className="flex items-start gap-2.5">
                   <span className="font-bold text-[#DC2626]" aria-hidden="true">·</span>
                   <span>{ex}</span>
                 </li>
               ))}
             </ul>
-
-            <h4 className="mt-5 border-t border-[#09090B]/15 pt-4 text-xs font-bold uppercase tracking-[0.14em] text-[#991B1B]">
-              Optional Custom Add Ons (Custom Quotation Required)
-            </h4>
-            <div className="mt-2.5 space-y-2.5">
-              {OPTIONAL_ADDONS.map((addon) => (
-                <div key={addon.number} className="text-xs">
-                  <p className="font-bold text-[#09090B]">
-                    {addon.number}. {addon.title} ·{' '}
-                    <span className="text-[#DC2626]">{addon.pricingNote}</span>
-                  </p>
-                  <p className="text-[#09090B]/75">{addon.summary}</p>
-                </div>
-              ))}
-            </div>
           </article>
         </div>
 
@@ -277,12 +247,6 @@ export const Chapter08Investment: React.FC<Chapter08InvestmentProps> = ({
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
-                  <dt className="text-white/70">Annual Commitment</dt>
-                  <dd className="text-right font-mono-tabular font-bold text-white">
-                    {COMMERCIAL_INVESTMENT.annualFeeFormatted}
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-4">
                   <dt className="text-white/70">Agency Contact</dt>
                   <dd className="text-right font-mono-tabular text-white">{AGENCY_INFO.phone}</dd>
                 </div>
@@ -301,7 +265,7 @@ export const Chapter08Investment: React.FC<Chapter08InvestmentProps> = ({
                 <div className="grid grid-cols-2 gap-2.5">
                   <a
                     href={`${AGENCY_INFO.whatsappHref}?text=${encodeURIComponent(
-                      `Hello Rex Media, we would like to proceed with the Breaking Point Karachi 12 Month Growth Proposal (${COMMERCIAL_INVESTMENT.monthlyFeeFormatted} monthly).`
+                      `Hello Rex Media, we would like to proceed with the Breaking Point Karachi Commercial Growth Proposal (${COMMERCIAL_INVESTMENT.monthlyFeeFormatted} monthly).`
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

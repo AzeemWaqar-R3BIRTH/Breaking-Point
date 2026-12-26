@@ -110,10 +110,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, onClose }) => 
           <div className="mt-4 rounded-sm bg-[#09090B] p-4 text-white" data-cursor-theme="dark">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-bold text-[#EF4444]">
-                {COMMERCIAL_INVESTMENT.monthlyFeeFormatted} Monthly · {COMMERCIAL_INVESTMENT.contractDuration}
+                {COMMERCIAL_INVESTMENT.monthlyFeeFormatted} Monthly Professional Fee
               </span>
               <span className="font-medium text-white/80">
-                Total Annual Fee: {COMMERCIAL_INVESTMENT.annualFeeFormatted}
+                8 Core Growth Stations · Paid Ad Spend Separate
               </span>
             </div>
           </div>

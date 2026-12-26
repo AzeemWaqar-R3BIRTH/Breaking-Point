@@ -154,10 +154,10 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
               />
               <div className="rounded-sm border-2 border-[#09090B] bg-[#09090B] p-4 text-xs text-white shadow-[4px_4px_0_#DC2626] transition-transform duration-200 md:rotate-[0.45deg] md:hover:rotate-0" data-cursor-theme="dark">
                 <p className="font-bold uppercase tracking-[0.14em] text-[#EF4444]">
-                  12 Month Karachi Partnership Mandate
+                  Karachi Growth Partnership Mandate
                 </p>
                 <p className="mt-1.5 leading-relaxed text-white/90">
-                  10 to 12 studio reels monthly across 6 platforms · Search, Maps, AIO & GEO · Karachi paid funnel activation from Month 5.
+                  10 to 12 studio reels monthly across 6 platforms · Maps, Guest Proof & Personal Branding · Selective Karachi paid funnel activation.
                 </p>
               </div>
             </div>
@@ -293,7 +293,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
           {/* 14 Marketing Objectives */}
           <div className="mt-10 rounded-sm border-2 border-[#09090B] bg-white p-6 shadow-[5px_5px_0_#DC2626] md:p-8">
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#DC2626]">
-              14 Core 12 Month Partnership Objectives · Karachi Focus Only
+              14 Core Partnership Objectives · Karachi Focus Only
             </p>
             <div className="mt-5 grid gap-x-8 gap-y-3 md:grid-cols-2">
               {CHAPTER_02_AUDIT.marketingObjectives.map((obj, idx) => (
@@ -458,21 +458,21 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
               <div className="flex items-center gap-3">
                 <span className="hazard-stripe h-2 w-12 shrink-0" aria-hidden="true" />
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#DC2626]">
-                  Chapter 05 · Search, Reviews & Direct Website Conversion
+                  Chapter 05 · Local Maps, Reviews & Strategy
                 </p>
               </div>
               <h2 className="mt-3 font-display text-3xl font-extrabold uppercase leading-[1.06] text-[#09090B] md:text-5xl">
-                Be the undeniable Karachi answer on Google Maps, organic search, and AI discovery.
+                Turn local venue discovery and founder credibility into booked Karachi sessions.
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#09090B]/80">
-                Social reels ignite curiosity, while Google Maps, Technical SEO, AIO, GEO, and frictionless website booking pathways convert high intent searches into reserved sessions.
+                Short form reels spark demand, while a sharp Google Business Profile, guest reviews, structured WhatsApp booking flows, and executive positioning convert interest into paid group reservations.
               </p>
             </div>
             <div className="lg:col-span-5">
               <EditorialPhotoFrame
                 src={EDITORIAL_IMAGES.kineticShatter}
                 alt="Frozen ceramic and dark glass shatter fragments under stark directional light"
-                caption="High contrast brand discipline applied across Search, Maps, and Web Architecture"
+                caption="High contrast brand discipline applied across Maps, Community Proof, and Executive Strategy"
                 aspectClass="aspect-[4/3] max-h-[240px]"
               />
             </div>
@@ -486,7 +486,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
               >
                 <div>
                   <span className="font-mono-tabular text-xs font-bold text-[#DC2626]">
-                    Search Pillar {pillar.number}
+                    Conversion Pillar {pillar.number}
                   </span>
                   <h3 className="mt-2 font-display text-2xl font-bold uppercase text-[#09090B]">
                     {pillar.title}
@@ -496,7 +496,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
                   </p>
 
                   <p className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-[#991B1B]">
-                    Karachi Intent & Focus Areas
+                    Karachi Priorities & Focus Areas
                   </p>
                   <ul className="mt-2 space-y-1 text-xs text-[#09090B]/85">
                     {pillar.searchIntents.map((intent) => (
@@ -647,14 +647,14 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
           <div className="flex items-center gap-3">
             <span className="hazard-stripe h-2 w-12 shrink-0" aria-hidden="true" />
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#DC2626]">
-              Chapter 07 · 12 Month Roadmap & Commercial Accountability
+              Chapter 07 · Growth Roadmap & Commercial Accountability
             </p>
           </div>
           <h2 className="mt-3 max-w-3xl font-display text-3xl font-extrabold uppercase leading-[1.06] text-[#09090B] md:text-5xl">
-            Four disciplined phases across 12 Months, grounded in realistic performance benchmarks.
+            Four disciplined growth phases, grounded in realistic performance benchmarks.
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#09090B]/80">
-            Organic content production, social media management, SEO, and consultancy continue throughout all 12 Months. Paid advertising activates selectively from Month 5 onward upon client approval.
+            Organic content production, social media management, Maps reputation care, and consultancy run continuously each active month. Paid advertising activates selectively upon client approval once organic creative winners are validated.
           </p>
 
           {/* Visual 4-Phase Roadmap Timeline */}

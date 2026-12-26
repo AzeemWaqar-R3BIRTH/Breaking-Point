@@ -24,8 +24,8 @@ const COMPACT_TITLES: Record<string, string> = {
   'influencer-collabs': 'Karachi Creators',
   'ugc-reputation': 'UGC & Reviews',
   'performance-ads': 'Paid Performance',
-  'local-seo-aio-geo': 'Maps, SEO & AIO',
-  'website-consultancy': 'Web & Consultancy',
+  'maps-reputation': 'Maps & Reviews',
+  'consultancy-branding': 'Strategy & Brand',
 };
 
 export const GrowthSystem2D: React.FC<GrowthSystem2DProps> = ({
@@ -447,7 +447,7 @@ export const GrowthSystem2D: React.FC<GrowthSystem2DProps> = ({
           </div>
 
           <p className="mt-6 border-t border-white/15 pt-4 text-xs font-medium text-white/70">
-            All 8 stations operate cohesively within the single 12 Month Breaking Point Karachi partnership.
+            All 8 stations operate cohesively within the Breaking Point Karachi growth partnership.
           </p>
         </div>
       </div>

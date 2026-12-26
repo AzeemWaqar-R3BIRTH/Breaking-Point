@@ -8,9 +8,9 @@ export interface BookingBriefParams {
 }
 
 export const BOOKING_SCOPE_OPTIONS = [
-  'Full 12 Month Growth Retainer (PKR 350,000 Monthly)',
-  'Retainer + Phase 3 Karachi Ad Budget Planning',
-  'Retainer + Custom Add On Discovery Call',
+  'Monthly Growth Retainer (PKR 280,000 Monthly)',
+  'Retainer + Karachi Paid Media Launch Planning',
+  'Birthday & Corporate Group Campaign Focus',
 ] as const;
 
 export function buildBookingSubject(scope: string): string {
@@ -21,9 +21,9 @@ export function buildBookingMessage(params: BookingBriefParams): string {
   const lines = [
     `Hello ${AGENCY_INFO.name} Team,`,
     '',
-    `We are ready to proceed with the 12 Month Commercial Growth Proposal for ${CLIENT_PROFILE.brandName} (${CLIENT_PROFILE.branchAddress}).`,
+    `We are ready to proceed with the Commercial Growth Proposal for ${CLIENT_PROFILE.brandName} (${CLIENT_PROFILE.branchAddress}).`,
     `Selected Scope: ${params.engagementScope}`,
-    `Confirmed Monthly Service Fee: ${COMMERCIAL_INVESTMENT.monthlyFeeFormatted} (${COMMERCIAL_INVESTMENT.annualFeeFormatted} across ${COMMERCIAL_INVESTMENT.contractDuration})`,
+    `Confirmed Monthly Service Fee: ${COMMERCIAL_INVESTMENT.monthlyFeeFormatted}`,
   ];
 
   if (params.contactName.trim()) {

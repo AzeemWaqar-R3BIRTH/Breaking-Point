@@ -33,12 +33,13 @@ import {
   CHAPTER_08_DELIVERABLES,
   CHAPTER_NAV,
   CLIENT_PROFILE,
+  CLIENT_RESPONSIBILITIES,
   CLOSING_STATEMENT,
   COMMERCIAL_INVESTMENT,
+  ENGAGEMENT_TERMS,
   EXCLUSIONS_LIST,
   FOUR_PILLAR_PHILOSOPHY,
   KPI_LIST,
-  OPTIONAL_ADDONS,
   ORBITAL_SERVICES,
   PERFORMANCE_DISCLAIMER,
   ROADMAP_PHASES,
@@ -163,8 +164,9 @@ test('Proposal integrity, Karachi exclusivity, zero upfront pricing, and zero hy
   assert.equal(CHAPTER_03_COMPETITORS.length, 5);
   assert.equal(ORBITAL_SERVICES.length, 8);
   assert.equal(CHAPTER_08_DELIVERABLES.length, 8);
-  assert.equal(COMMERCIAL_INVESTMENT.monthlyFeeNumeric, 350000);
-  assert.equal(COMMERCIAL_INVESTMENT.annualFeeNumeric, 4200000);
+  assert.equal(COMMERCIAL_INVESTMENT.monthlyFeeNumeric, 280000);
+  assert.equal(COMMERCIAL_INVESTMENT.monthlyFeeFormatted, 'PKR 280,000');
+  assert.equal(ENGAGEMENT_TERMS.length, 10);
   assert.equal(AGENCY_INFO.email, 'contact@rexmedia.ae');
   assert.equal(AGENCY_INFO.phone, '+923102908090');
   assert.equal(AGENCY_INFO.instagramHandle, '@rexmedia');
@@ -194,7 +196,36 @@ test('Proposal integrity, Karachi exclusivity, zero upfront pricing, and zero hy
     PERFORMANCE_DISCLAIMER,
   });
   assert.equal(/lahore|fiftyseven|byfiftyseven/i.test(earlyChaptersJson), false);
-  assert.equal(/350,000|4,200,000|80,000|150,000|PKR/i.test(earlyChaptersJson), false, 'Chapters 01-07 must contain zero pricing');
+  assert.equal(/280,000|350,000|4,200,000|80,000|150,000|PKR/i.test(earlyChaptersJson), false, 'Chapters 01-07 must contain zero pricing');
+
+  const allProposalCopyJson = JSON.stringify({
+    CHAPTER_NAV,
+    FOUR_PILLAR_PHILOSOPHY,
+    CHAPTER_01_COPY,
+    CHAPTER_02_AUDIT,
+    CHAPTER_03_COMPETITORS,
+    ORBITAL_SERVICES,
+    STRATEGY_PILLARS,
+    CHAPTER_05_PILLARS,
+    CHAPTER_06_PILLARS,
+    ROADMAP_PHASES,
+    KPI_LIST,
+    PERFORMANCE_DISCLAIMER,
+    COMMERCIAL_INVESTMENT,
+    CHAPTER_08_DELIVERABLES,
+    EXCLUSIONS_LIST,
+    CLIENT_RESPONSIBILITIES,
+    ENGAGEMENT_TERMS,
+    CLOSING_STATEMENT,
+  });
+  const BANNED_SCOPE_RE =
+    /350,000|4,200,000|contract duration|payment terms|payable monthly in advance|annual fee|annual commitment|annual total|\b12 months?\b|optional custom add|custom quotation|\bseo\b|\baio\b|\bgeo\b|website|hosting|domain/i;
+  assert.equal(
+    BANNED_SCOPE_RE.test(allProposalCopyJson),
+    false,
+    'Proposal data must not contain removed pricing, contract duration, payment terms, add-ons, SEO/AIO/GEO, or website mentions'
+  );
+  assert.equal(BANNED_SCOPE_RE.test(titleMatch[1]), false, 'HTML <title> must not contain removed terms');
 
   // Verify zero hyphens/dashes across all user-facing proposal data
   assertNoHyphensDeep(
@@ -216,7 +247,8 @@ test('Proposal integrity, Karachi exclusivity, zero upfront pricing, and zero hy
       COMMERCIAL_INVESTMENT,
       CHAPTER_08_DELIVERABLES,
       EXCLUSIONS_LIST,
-      OPTIONAL_ADDONS,
+      CLIENT_RESPONSIBILITIES,
+      ENGAGEMENT_TERMS,
       CLOSING_STATEMENT,
     },
     'proposalData'
@@ -235,6 +267,9 @@ test('Proposal integrity, Karachi exclusivity, zero upfront pricing, and zero hy
   assert.ok(msg.includes('@breakingpointkhi'));
   assert.ok(msg.includes('@rexmedia'));
 
+  assert.ok(msg.includes('PKR 280,000'));
+  assert.equal(/12 month|350,000|4,200,000|\bseo\b|\baio\b|\bgeo\b|website/i.test(msg), false);
+
   const links = buildEmailProviderLinks({
     engagementScope: BOOKING_SCOPE_OPTIONS[0],
     contactName: 'Usman',
@@ -251,13 +286,21 @@ test('Synchronous branded PDF output includes balanced pages, logo, links, Chapt
 
   const allText = result.extractedStrings.join('\n');
   assert.ok(allText.includes(CHAPTER_01_COPY.headline));
-  assert.ok(allText.includes('PKR 350,000'));
-  assert.ok(allText.includes('PKR 4,200,000'));
+  assert.ok(allText.includes('PKR 280,000'));
   assert.ok(allText.includes('contact@rexmedia.ae'));
   assert.ok(allText.includes('+923102908090'));
   assert.ok(allText.includes('@rexmedia'));
   assert.ok(allText.includes('@breakingpointkhi'));
   assert.equal(/lahore|fiftyseven/i.test(allText), false);
+  assert.equal(
+    /350,000|4,200,000|contract duration|payment terms|payable monthly in advance|annual total|\b12 months?\b|optional custom add|custom quotation|\bseo\b|\baio\b|\bgeo\b/i.test(
+      allText
+    ),
+    false,
+    'PDF text must not contain removed pricing, contract duration, payment terms, add-ons, or SEO/AIO/GEO mentions'
+  );
+  // Allow only the agency URL label ("Website: www.rexmedia.ae") and disallow website-service copy
+  assert.equal(/website care|website maintenance|website redesign|website traffic|site conversion/i.test(allText), false);
 
   for (const s of result.extractedStrings) {
     assert.equal(HYPHEN_OR_DASH_RE.test(s), false, `PDF string contains hyphen or dash: "${s}"`);

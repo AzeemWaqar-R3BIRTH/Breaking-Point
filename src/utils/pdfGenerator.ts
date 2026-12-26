@@ -24,7 +24,6 @@ import {
   EXCLUSIONS_LIST,
   FOUR_PILLAR_PHILOSOPHY,
   KPI_LIST,
-  OPTIONAL_ADDONS,
   ORBITAL_SERVICES,
   PERFORMANCE_DISCLAIMER,
   ROADMAP_PHASES,
@@ -342,7 +341,7 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
   doc.setFillColor(...PALETTE.crimson);
   doc.rect(MARGIN, 44, 40, 1.4, 'F');
 
-  const coverEyebrow = '12 MONTH DIGITAL MARKETING & COMMERCIAL GROWTH PROPOSAL';
+  const coverEyebrow = 'DIGITAL MARKETING & COMMERCIAL GROWTH PROPOSAL';
   recordText(coverEyebrow);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
@@ -691,8 +690,8 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
   // ==================== CHAPTER 05 ====================
   startChapterPage(
     'chapter-05',
-    'Chapter 05 · Search, Reviews & Direct Website Conversion',
-    'Capture high intent Karachi searches across Google Maps, Technical SEO, AIO, GEO, and site conversion.'
+    'Chapter 05 · Local Maps, Guest Reviews & Commercial Strategy',
+    'Capture high intent Karachi bookings through Google Business Profile authority, WhatsApp funnel discipline, and executive positioning.'
   );
 
   for (const p of CHAPTER_05_PILLARS) {
@@ -705,7 +704,7 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
       blocks: [
         { text: `${p.number} · ${p.title}`, size: 10, style: 'bold', color: PALETTE.black, gapAfter: 1 },
         { text: p.summary, size: 8.8, style: 'normal', color: PALETTE.muted, gapAfter: 1.2 },
-        { text: `Focus Queries & Scope: ${p.searchIntents.join(' · ')}`, size: 8.5, style: 'normal', color: PALETTE.black, gapAfter: 1 },
+        { text: `Focus Areas & Intent: ${p.searchIntents.join(' · ')}`, size: 8.5, style: 'normal', color: PALETTE.black, gapAfter: 1 },
         { text: `Execution: ${p.scope.join(' · ')}`, size: 8.5, style: 'normal', color: PALETTE.black, gapAfter: 1.2 },
         { text: `Scope Note: ${p.note}`, size: 8.2, style: 'bold', color: PALETTE.crimson, gapAfter: 0 },
       ],
@@ -780,7 +779,7 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
   // ==================== CHAPTER 07 ====================
   startChapterPage(
     'chapter-07',
-    'Chapter 07 · 12 Month Roadmap & Commercial Accountability',
+    'Chapter 07 · Growth Roadmap & Commercial Accountability',
     'Four phased execution milestones paired with transparent Karachi KPI tracking.'
   );
 
@@ -860,7 +859,7 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
   startChapterPage(
     'chapter-08',
     'Chapter 08 · Investment, Monthly Deliverables & Order Your Growth',
-    'Confirmed 12 Month Partnership Investment & Single Column Deliverables Breakdown.'
+    'Confirmed Monthly Partnership Investment & Single Column Deliverables Breakdown.'
   );
 
   // Pitch Black Retainer Banner
@@ -874,9 +873,7 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.5);
   doc.setTextColor(...PALETTE.brightRed);
-  const invHeader = sanitizePdfText(
-    `CONFIRMED RETAINER · CONTRACT DURATION: ${COMMERCIAL_INVESTMENT.contractDuration.toUpperCase()}`
-  );
+  const invHeader = sanitizePdfText('CONFIRMED MONTHLY COMMERCIAL RETAINER');
   recordText(invHeader);
   doc.text(invHeader, MARGIN + 6, invTop + 9.5);
 
@@ -884,7 +881,7 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
   doc.setFontSize(14.5);
   doc.setTextColor(...PALETTE.white);
   const invMain = sanitizePdfText(
-    `Monthly Fee: ${COMMERCIAL_INVESTMENT.monthlyFeeFormatted}   ·   Annual Total: ${COMMERCIAL_INVESTMENT.annualFeeFormatted}`
+    `Monthly Fee: ${COMMERCIAL_INVESTMENT.monthlyFeeFormatted}   ·   Paid Ad Spend Separate`
   );
   recordText(invMain);
   doc.text(invMain, MARGIN + 6, invTop + 18.5);
@@ -893,7 +890,7 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
   doc.setFontSize(8.5);
   doc.setTextColor(...PALETTE.ash);
   const invSub = sanitizePdfText(
-    `Payment Terms: ${COMMERCIAL_INVESTMENT.paymentTerms} · Paid platform ad spend funded separately.`
+    'Includes 8 core monthly growth stations · Paid platform ad spend funded separately.'
   );
   recordText(invSub);
   doc.text(invSub, MARGIN + 6, invTop + 26);
@@ -963,7 +960,7 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
   });
 
   // Exclusions List Card (Clean bullet lines, never clipped mid-sentence)
-  drawSectionLabel('EXCLUDED THIRD PARTY EXPENSES & OPTIONAL ADD ONS', 'Chapter 08', 32, PALETTE.black);
+  drawSectionLabel('EXCLUDED THIRD PARTY EXPENSES', 'Chapter 08', 32, PALETTE.black);
   drawBoxedCard('Chapter 08', {
     bg: PALETTE.ash,
     border: PALETTE.zincBorder,
@@ -981,20 +978,6 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
       })),
     ],
   });
-
-  for (const addon of OPTIONAL_ADDONS) {
-    drawBoxedCard('Chapter 08', {
-      bg: PALETTE.white,
-      border: PALETTE.zincBorder,
-      accentBar: PALETTE.crimson,
-      padY: 3.2,
-      gapBottom: 2.2,
-      blocks: [
-        { text: `OPTIONAL ADD ON ${addon.number} · ${addon.title} (${addon.pricingNote})`, size: 8.9, style: 'bold', color: PALETTE.black, gapAfter: 0.7 },
-        { text: addon.summary, size: 8.3, style: 'normal', color: PALETTE.muted, gapAfter: 0 },
-      ],
-    });
-  }
 
   // Client Responsibilities & Structured Engagement Terms
   cursorY += 2;
@@ -1024,7 +1007,7 @@ export function buildProposalPdfDocument(): PdfGenerationResult {
     padY: 3.6,
     gapBottom: 4,
     blocks: [
-      { text: 'COMMERCIAL TERMS OF ENGAGEMENT (CLAUSES 01 TO 12)', size: 8.2, style: 'bold', color: PALETTE.black, gapAfter: 1 },
+      { text: 'COMMERCIAL TERMS OF ENGAGEMENT (CLAUSES 01 TO 10)', size: 8.2, style: 'bold', color: PALETTE.black, gapAfter: 1 },
       ...ENGAGEMENT_TERMS.map((term, idx) => ({
         text: `${String(idx + 1).padStart(2, '0')}. ${term}`,
         size: 8.2,
